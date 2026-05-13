@@ -9,11 +9,10 @@ class MeuApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // O MaterialApp é o ponto de partida obrigatório para apps Material
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color.fromARGB(255, 89, 33, 243)),
         useMaterial3: true,
       ),
       home: const PaginaPrincipal(),
@@ -26,31 +25,65 @@ class PaginaPrincipal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // O Scaffold agora está corretamente envolvido pelo MaterialApp
     return Scaffold(
+      // Barra superior
       appBar: AppBar(
         title: const Text('Etec Adolpho Berezin'),
-        backgroundColor: const Color.fromARGB(255, 149, 170, 230),
+        backgroundColor: const Color.fromARGB(255, 82, 192, 255),
       ),
+
+      // Menu lateral esquerdo
       drawer: const Drawer(
-        child: Center(child: Text('Menu Lateral')),
+        child: Center(
+          child: Text(
+            'Menu Lateral Esquerdo',
+            style: TextStyle(fontSize: 20),
+          ),
+        ),
       ),
+
+      // Menu lateral direito
+      endDrawer: const Drawer(
+        child: Center(
+          child: Text(
+            'Menu Lateral Direito',
+            style: TextStyle(fontSize: 20),
+          ),
+        ),
+      ),
+
+      // Conteúdo principal
       body: const Center(
-        child: Text('Desenvolvimento mobile com flutter',
-         style: TextStyle (
-          fontSize:12,
-          color: Color.fromARGB(255, 123, 96, 139), 
-         ), )
-      
+        child: Text(
+          'Desenvolvimento mobile com Flutter',
+          style: TextStyle(
+            fontSize: 18,
+            color: Colors.blueGrey,
+          ),
+        ),
       ),
+
+      // Botão flutuante
       floatingActionButton: FloatingActionButton(
         onPressed: () {},
         child: const Icon(Icons.add),
       ),
+
+      // Menu inferior
       bottomNavigationBar: BottomNavigationBar(
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.business), label: 'Negócios'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.business),
+            label: 'Negócios',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Perfil',
+          ),
         ],
       ),
     );
